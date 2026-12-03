@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Move triangle vertices over a pixel grid and compare coverage with center sampling and multisampling.">
+  <title>Raster Edge Coverage Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main class="lab raster">
+  <div class="intro"><div><h1>Raster Edge Coverage Lab</h1><p>Move triangle vertices over a pixel grid and compare coverage with center sampling and multisampling.</p></div><a href="https://github.com/netcodermike/raster-edge-coverage-lab">Project source ↗</a></div>
+  <div class="workspace">
+    <section class="panel stage" aria-labelledby="stage-title">
+      <h2 id="stage-title">Sampling grid</h2>
+      <svg id="plot" class="plot" viewBox="0 0 600 360" role="img" aria-label="A triangle over a pixel grid, shaded by the fraction of sample points it covers"></svg>
+      <dl id="stats" class="stats"></dl>
+      <div id="results"></div>
+      <p id="status" aria-live="polite"></p>
+    </section>
+    <section class="panel settings" aria-label="Experiment controls">
+      <h2>Controls</h2>
+      <label>Coverage rule<select id="mode"><option value="1">Center sample</option><option value="4" selected>Four samples per pixel</option></select></label><fieldset><legend>Vertex A</legend><div class="fields"><label>X<input id="x0" type="number" min="0" max="10" step="1" value="1"></label><label>Y<input id="y0" type="number" min="0" max="8" step="1" value="2"></label></div></fieldset><fieldset><legend>Vertex B</legend><div class="fields"><label>X<input id="x1" type="number" min="0" max="10" step="1" value="9"></label><label>Y<input id="y1" type="number" min="0" max="8" step="1" value="3"></label></div></fieldset><fieldset><legend>Vertex C</legend><div class="fields"><label>X<input id="x2" type="number" min="0" max="10" step="1" value="3"></label><label>Y<input id="y2" type="number" min="0" max="8" step="1" value="7"></label></div></fieldset><div class="buttons"><button type="button" id="reset">Reset triangle</button></div>
+      <details><summary>How it works</summary><p>Center sampling returns either zero or full coverage. Four-sample coverage checks one point in each quadrant of the pixel, so pixels report quarter steps. Boundary points count as covered for this single triangle. Collinear vertices cover no pixels.</p></details>
+    </section>
+  </div>
+</main>
+</body>
+</html>
