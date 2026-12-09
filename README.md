@@ -1,5 +1,7 @@
 # Raster Edge Coverage Lab
 
+Choose **Sixteen samples per pixel** for a 4 × 4 subpixel grid. Turn off **Show sample dots** to compare the coverage shading by itself.
+
 Move triangle vertices over a pixel grid and compare coverage with center sampling and multisampling.
 
 [Open the browser app](https://surfingcoder.com/apps/raster-edge-coverage-lab/)

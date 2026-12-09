@@ -22,3 +22,10 @@ test('rejects an out-of-grid vertex or an unknown sampling rule', () => {
   assert.throws(() => rasterize([[0, 0], [1, 0], [0, 20]], 4), RangeError);
   assert.throws(() => rasterize([[0, 0], [1, 0], [0, 1]], 8), RangeError);
 });
+
+test('sixteen samples refine coverage and tiny edges exclude outside samples', () => {
+  const diagonal = [[0, 0], [1, 0], [0, 1]];
+  assert.equal(rasterize(diagonal, 16).estimate, .625);
+  const tiny = [[.5 - 1e-6, .5 - 1e-12], [.5 + 1e-6, .5 - 1e-12], [.5, .5 - 2e-12]];
+  assert.equal(rasterize(tiny, 1).estimate, 0);
+});
